@@ -1,0 +1,32 @@
+identity:
+  author: oriane
+  name: oriane
+  label:
+    en_US: Oriane
+  description:
+    en_US: Search public Instagram, TikTok, and YouTube videos and creators by speech, on-screen text, caption, and visual similarity, or fetch accounts and posts live.
+  icon: icon.png
+  tags:
+    - search
+    - social
+    - videos
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Oriane API Key
+    help:
+      en_US: Create an API key in your Oriane workspace (Billing > API). Free plan includes 10,000 monthly credits.
+    url: https://app.oriane.xyz/billing/subscription?tab=api&utm_source=dify&utm_medium=distribution
+    placeholder:
+      en_US: Enter your Oriane API key
+tools:
+  - tools/search_contents.yaml
+  - tools/search_profiles.yaml
+  - tools/create_asset.yaml
+  - tools/acquire_contents.yaml
+  - tools/acquire_profiles.yaml
+extra:
+  python:
+    source: provider/oriane.py

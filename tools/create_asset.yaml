@@ -1,0 +1,48 @@
+identity:
+  name: create_asset
+  author: oriane
+  label:
+    en_US: Create Visual Asset
+description:
+  human:
+    en_US: Create a visual search asset from a text scene description or public HTTPS image URL to use with search_contents.
+  llm: Create an Oriane visual search asset from a text description or public HTTPS image URL. Pass the returned data.id to search_contents as visual_asset_id to find matching video frames.
+parameters:
+  - name: asset_type
+    type: select
+    required: true
+    default: text
+    label:
+      en_US: Asset Type
+    human_description:
+      en_US: Whether to create the visual asset from a text description or a public HTTPS image URL.
+    llm_description: Asset input type (text or image).
+    form: llm
+    options:
+      - value: text
+        label:
+          en_US: Text Description
+      - value: image
+        label:
+          en_US: Image URL
+  - name: text
+    type: string
+    required: false
+    label:
+      en_US: Text Description
+    human_description:
+      en_US: Visual scene or object description (required when asset_type is text).
+    llm_description: Description of what the video frames should show (required when asset_type is text).
+    form: llm
+  - name: image_url
+    type: string
+    required: false
+    label:
+      en_US: Image URL
+    human_description:
+      en_US: Public HTTPS URL of a JPEG, PNG, or WebP image (required when asset_type is image).
+    llm_description: Public https:// URL of a reference image (required when asset_type is image).
+    form: llm
+extra:
+  python:
+    source: tools/create_asset.py
