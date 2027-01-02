@@ -9,7 +9,8 @@ from typing import Any
 
 BASE_URL = "https://connect.oriane.xyz/rest"
 DEFAULT_TIMEOUT = 30.0
-USER_AGENT = "oriane-dify-plugin/0.1.0"
+ACQUIRE_TIMEOUT = 120.0
+USER_AGENT = "oriane-dify-plugin/0.1.1"
 
 PLATFORMS = frozenset({"instagram", "tiktok", "youtube"})
 PROJECTIONS = frozenset({"basic", "default", "full"})
@@ -304,8 +305,8 @@ def search_profiles(api_key: str, params: dict[str, Any]) -> dict[str, Any]:
         body: dict[str, Any] = {
             "operator": "or",
             "queries": [
-                {"name": "bio", "operator": "and", "filters": {**shared, "bio": phrase}},
-                {"name": "display_name", "operator": "and", "filters": {**shared, "displayName": phrase}},
+                {"operator": "and", "filters": {**shared, "bio": phrase}},
+                {"operator": "and", "filters": {**shared, "displayName": phrase}},
             ],
         }
     elif shared:
@@ -362,7 +363,7 @@ def acquire_contents(api_key: str, params: dict[str, Any]) -> dict[str, Any]:
     if handles:
         filters["profileHandle"] = {"exactMatch": {"values": handles}}
     else:
-        filters["platformId"] = {"exactMatch": {"values": platform_ids}}
+        filters["platformId"] = {"includes": [{"platform": platform, "platformId": item} for item in platform_ids]}
 
     projection = clean_choice(params, "projection", PROJECTIONS, default="basic")
     max_limit = 50 if projection == "basic" else 15
@@ -374,6 +375,7 @@ def acquire_contents(api_key: str, params: dict[str, Any]) -> dict[str, Any]:
         "/contents/acquire",
         query={"projection": projection, "limit": limit},
         body={"operator": "and", "filters": filters},
+        timeout=ACQUIRE_TIMEOUT,
     )
     return response
 
@@ -402,5 +404,6 @@ def acquire_profiles(api_key: str, params: dict[str, Any]) -> dict[str, Any]:
                 "handle": {"exactMatch": {"values": handles}},
             },
         },
+        timeout=ACQUIRE_TIMEOUT,
     )
     return response
